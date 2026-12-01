@@ -105,9 +105,6 @@ jobs:
           gradle-version: ${{inputs.gradle-version}}
           cache-cleanup: on-success
           gradle-home-cache-cleanup: true
-      - id: setup-ci-workspace
-        name: Setup CI Workspace
-        run: ./gradlew setupCIWorkspace
       - id: dependency-graph
         name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v5

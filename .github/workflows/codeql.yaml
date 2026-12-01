@@ -42,9 +42,6 @@ jobs:
         with:
           languages: java
           queries: security-and-quality
-      - id: setup-ci-workspace
-        name: Setup CI Workspace
-        run: ./gradlew setupCIWorkspace
       - id: build
         name: Build
         run: ./gradlew build
