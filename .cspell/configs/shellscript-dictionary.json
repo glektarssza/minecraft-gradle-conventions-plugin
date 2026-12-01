@@ -1,0 +1,19 @@
+{
+    "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+    "id": "shellscript-dictionary",
+    "version": "0.2",
+    "name": "ShellScript Custom Dictionary Configuration",
+    "description": "Custom dictionary definition configuration for ShellScript.",
+    "readonly": true,
+    "dictionaryDefinitions": [
+        {
+            "name": "shellscript-dictionary",
+            "description": "ShellScript Dictionary",
+            "type": "S",
+            "useCompounds": false,
+            "noSuggest": true,
+            "path": "../dictionaries/shellscript.txt"
+        }
+    ],
+    "dictionaries": ["shellscript-dictionary"]
+}
