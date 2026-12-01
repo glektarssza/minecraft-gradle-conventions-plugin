@@ -5,17 +5,37 @@ updates:
     package-ecosystem: gradle
     labels:
       - Dependency
+    patterns:
+      - '*'
+    ignore:
+      - dependency-name: 'gradle-wrapper'
+    versioning-strategy: increase
+    target-branch: main
+    pull-request-branch-name:
+      separator: /
+      prefix: dependabot
+    commit-message:
+      prefix: '[Dependabot] '
     schedule:
       interval: weekly
       day: wednesday
-      time: "12:00"
+      time: '12:00'
       timezone: Canada/Mountain
-  - directory: /
+  - directory: ./.github/
     package-ecosystem: github-actions
     labels:
       - Dependency
+    patterns:
+      - '*'
+    versioning-strategy: increase
+    target-branch: main
+    pull-request-branch-name:
+      separator: /
+      prefix: dependabot
+    commit-message:
+      prefix: '[Dependabot] '
     schedule:
       interval: weekly
       day: wednesday
-      time: "12:00"
+      time: '12:00'
       timezone: Canada/Mountain
