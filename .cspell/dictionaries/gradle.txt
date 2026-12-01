@@ -1,1 +1,11 @@
+adoptium
+buildscript
+diffplug
+dists
+explicitconstructorcall
+foojay
+gradlew
+greclipse
+importorder
 jvmargs
+multicatch
