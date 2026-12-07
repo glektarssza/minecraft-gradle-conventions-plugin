@@ -10,6 +10,8 @@ updates:
     ignore:
       - dependency-name: 'gradle-wrapper'
     target-branch: main
+    assignees:
+      - glektarssza
     pull-request-branch-name:
       separator: /
       prefix: dependabot
@@ -27,6 +29,8 @@ updates:
     patterns:
       - '*'
     target-branch: main
+    assignees:
+      - glektarssza
     pull-request-branch-name:
       separator: /
       prefix: dependabot
