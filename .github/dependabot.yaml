@@ -9,7 +9,6 @@ updates:
       - '*'
     ignore:
       - dependency-name: 'gradle-wrapper'
-    versioning-strategy: increase
     target-branch: main
     pull-request-branch-name:
       separator: /
@@ -27,7 +26,6 @@ updates:
       - Dependency
     patterns:
       - '*'
-    versioning-strategy: increase
     target-branch: main
     pull-request-branch-name:
       separator: /
