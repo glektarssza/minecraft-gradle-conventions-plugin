@@ -2,12 +2,12 @@ plugins {
     id('java-gradle-plugin')
     id('eclipse')
     id('maven-publish')
-    id('com.diffplug.spotless') version '8.9.0'
+    id('com.diffplug.spotless') version '8.12.0'
 }
 
 project.group = 'com.glektarssza.gradle.conventions'
 project.version = '0.0.1'
-project.description = 'Common buildscript logic for my Minecraft projects.'
+project.description = 'Common buildscript logic for G\'lek\'s Minecraft projects.'
 
 repositories {
     mavenCentral()
@@ -75,18 +75,18 @@ spotless {
         endWithNewline()
     }
     java {
-        target('src/*/java/**/*.java')
+        target('./src/*/java/**/*.java')
         toggleOffOn()
         removeUnusedImports()
         trimTrailingWhitespace()
         endWithNewline()
-        importOrderFile('spotless.importorder')
-        eclipse('4.35').configFile('formatter.xml')
+        importOrderFile('./config/spotless/spotless.importorder')
+        eclipse('4.35').configFile('./config/spotless/formatter.xml')
     }
     groovyGradle {
         target '*.gradle'
-        importOrderFile('spotless.importorder')
         removeSemicolons()
-        greclipse('4.35').configFile('formatter.xml')
+        importOrderFile('./config/spotless/spotless.importorder')
+        greclipse('4.35').configFile('./config/spotless/formatter.xml')
     }
 }
