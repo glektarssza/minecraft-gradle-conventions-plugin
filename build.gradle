@@ -1,92 +1,55 @@
 plugins {
-    id('java-gradle-plugin')
     id('eclipse')
     id('maven-publish')
-    id('com.diffplug.spotless') version '8.12.0'
+    id('java-gradle-plugin')
+    id('checkstyle')
+    id('com.diffplug.spotless') version '8.12.0' apply false
 }
 
-project.group = 'com.glektarssza.gradle.conventions'
+project.ext.getProperty = { String key ->
+    return providers.gradleProperty(key).get()
+}
+
+project.ext.getPropertyOrDefault = { String key, String defaultValue ->
+    return providers.gradleProperty(key).getOrElse(defaultValue)
+}
+
+project.group = 'com.glektarssza.gradle.minecraft'
 project.version = '0.0.1'
-project.description = 'Common buildscript logic for G\'lek\'s Minecraft projects.'
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {}
+project.description = "Common Gradle build logic for G'lek's Minecraft projects."
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
         vendor = JvmVendorSpec.ADOPTIUM
     }
     withSourcesJar()
     withJavadocJar()
 }
 
-gradlePlugin {
-    plugins {
-        website.set("https://github.com/glektarssza/minecraft-gradle-conventions-plugin")
-        vcsUrl.set("https://github.com/glektarssza/minecraft-gradle-conventions-plugin.git")
-        automatedPublishing = false
-        create("${project.group}.projectConventions") {
-            id = "${project.group}.projectConventions"
-            displayName = "G'lek Minecraft Gradle Conventions"
-            description = project.description
-            tags = [
-                'minecraft',
-                'modding',
-                'conventions'
-            ]
-            implementationClass = "${project.group}.ProjectConventionsPlugin"
-        }
-        create("${project.group}.settingsConventions") {
-            id = "${project.group}.settingsConventions"
-            displayName = "G'lek Minecraft Gradle Conventions"
-            description = project.description
-            tags = [
-                'minecraft',
-                'modding',
-                'conventions'
-            ]
-            implementationClass = "${project.group}.SettingsConventionsPlugin"
-        }
-        create("${project.group}.gradlePlugin") {
-            id = "${project.group}.gradlePlugin"
-            displayName = "G'lek Minecraft Gradle Conventions (Gradle Plugin)"
-            description = project.description
-            tags = [
-                'minecraft',
-                'modding',
-                'conventions'
-            ]
-            implementationClass = "${project.group}.GradlePlugin"
-        }
+configurations {
+    embed
+    implementation.extendsFrom(embed)
+    create('runtimeOnlyNonPublishable') {
+        description = 'Runtime only dependencies that are not published alongside the jar'
+        canBeConsumed = false
+        canBeResolved = false
     }
+
+    create('devOnlyNonPublishable') {
+        description = 'Runtime and compile-time dependencies that are not published alongside the jar (compileOnly + runtimeOnlyNonPublishable)'
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    compileOnly.extendsFrom(devOnlyNonPublishable)
+    runtimeOnlyNonPublishable.extendsFrom(devOnlyNonPublishable)
+    runtimeClasspath.extendsFrom(runtimeOnlyNonPublishable)
+    testRuntimeClasspath.extendsFrom(runtimeOnlyNonPublishable)
 }
 
-spotless {
-    encoding('UTF-8')
-
-    format('misc') {
-        target('.gitignore')
-        trimTrailingWhitespace()
-        leadingTabsToSpaces(4)
-        endWithNewline()
-    }
-    java {
-        target('./src/*/java/**/*.java')
-        toggleOffOn()
-        removeUnusedImports()
-        trimTrailingWhitespace()
-        endWithNewline()
-        importOrderFile('./config/spotless/spotless.importorder')
-        eclipse('4.35').configFile('./config/spotless/formatter.xml')
-    }
-    groovyGradle {
-        target '*.gradle'
-        removeSemicolons()
-        importOrderFile('./config/spotless/spotless.importorder')
-        greclipse('4.35').configFile('./config/spotless/formatter.xml')
-    }
-}
+apply from: 'repositories.gradle'
+apply from: 'dependencies.gradle'
+apply from: 'tests.gradle'
+apply from: 'linting.gradle'
+apply from: 'ide.gradle'
+apply from: 'publishing.gradle'

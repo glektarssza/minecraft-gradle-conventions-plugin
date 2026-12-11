@@ -4,8 +4,11 @@ diffplug
 dists
 explicitconstructorcall
 foojay
+getenv
 gradlew
 greclipse
 importorder
 jvmargs
+mkdirs
 multicatch
+prefs

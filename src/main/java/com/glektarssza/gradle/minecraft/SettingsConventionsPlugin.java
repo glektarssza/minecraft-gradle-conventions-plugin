@@ -1,4 +1,4 @@
-package com.glektarssza.gradle.conventions;
+package com.glektarssza.gradle.minecraft;
 
 import org.gradle.api.Plugin;
 import org.gradle.api.initialization.Settings;
