@@ -1,3 +1,4 @@
 glek
 glektarssza
 tarssza
+pnpx
