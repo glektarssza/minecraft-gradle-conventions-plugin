@@ -1,0 +1,56 @@
+gradlePlugin {
+    plugins {
+        website = 'https://github.com/glektarssza/minecraft-gradle-conventions-plugin'
+        vcsUrl = 'https://github.com/glektarssza/minecraft-gradle-conventions-plugin.git'
+        automatedPublishing = false
+        create("${project.group}.projectConventions") {
+            id = "${project.group}.projectConventions"
+            displayName = "G'lek Minecraft Gradle Conventions"
+            description = project.description
+            tags = [
+                'minecraft',
+                'modding',
+                'conventions'
+            ]
+            implementationClass = "${project.group}.ProjectConventionsPlugin"
+        }
+        create("${project.group}.settingsConventions") {
+            id = "${project.group}.settingsConventions"
+            displayName = "G'lek Minecraft Gradle Conventions"
+            description = project.description
+            tags = [
+                'minecraft',
+                'modding',
+                'conventions'
+            ]
+            implementationClass = "${project.group}.SettingsConventionsPlugin"
+        }
+        create("${project.group}.gradlePlugin") {
+            id = "${project.group}.gradlePlugin"
+            displayName = "G'lek Minecraft Gradle Conventions (Gradle Plugin)"
+            description = project.description
+            tags = [
+                'minecraft',
+                'modding',
+                'conventions'
+            ]
+            implementationClass = "${project.group}.GradlePlugin"
+        }
+    }
+}
+
+def githubPackagesUsername = System.getenv('GITHUB_USERNAME')
+def githubPackagesPassword = System.getenv('GITHUB_PASSWORD')
+
+publishing {
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = 'https://maven.pkg.github.com/glektarssza/minecraft-gradle-conventions-plugin'
+            credentials {
+                username = githubPackagesUsername
+                password = githubPackagesPassword
+            }
+        }
+    }
+}

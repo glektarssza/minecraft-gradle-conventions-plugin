@@ -1,0 +1,103 @@
+apply plugin: 'checkstyle'
+apply plugin: 'com.diffplug.spotless'
+
+spotless {
+    encoding('UTF-8')
+
+    format('misc') {
+        target([
+            '.gitignore',
+            '.gitattributes',
+            '.editorconfig'
+        ])
+        trimTrailingWhitespace()
+        leadingTabsToSpaces(4)
+        endWithNewline()
+    }
+    java {
+        target('./src/*/java/**/*.java')
+        toggleOffOn()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+        importOrderFile(file("${rootProject.projectDir}/config/spotless/spotless.importorder"))
+        eclipse('4.35').configFile(file("${rootProject.projectDir}/config/spotless/formatter.xml"))
+    }
+    groovyGradle {
+        target '*.gradle'
+        removeSemicolons()
+        importOrderFile(file("${rootProject.projectDir}/config/spotless/spotless.importorder"))
+        greclipse('4.35').configFile(file("${rootProject.projectDir}/config/spotless/formatter.xml"))
+    }
+}
+
+checkstyle {
+    toolVersion = '13.8.0'
+    ignoreFailures = false
+    maxWarnings = 0
+    configFile = file("${rootProject.projectDir}/config/checkstyle/checkstyle.xml")
+}
+
+tasks.withType(Checkstyle).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+def checkstyleTasks = tasks.named({ name -> name.startsWith('checkstyle') && !name.equalsIgnoreCase('checkstyle')})
+tasks.register('checkstyle') {
+    group = 'lint'
+    description = 'Run all Checkstyle checks.'
+    setDependsOn(checkstyleTasks)
+}
+checkstyleTasks.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Checkstyle checks for the ${task.name.replace('checkstyle', '').toLowerCase()} classes."
+})
+
+def spotlessApplyTasks = tasks.named({ name -> name.startsWith('spotless') && name.endsWith('Apply') && !name.equalsIgnoreCase('spotlessApply')})
+tasks.register('spotless') {
+    group = 'lint'
+    description = 'Run all Spotless checks and apply fixes in-place.'
+    setDependsOn(spotlessApplyTasks)
+}
+spotlessApplyTasks.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless checks for the ${task.name.replace('spotless', '').replace('Apply', '').replace('Gradle', '').toLowerCase()} code and apply fixes in-place."
+})
+def spotlessCheckTasks = tasks.named({ name -> name.startsWith('spotless') && name.endsWith('Check') && !name.equalsIgnoreCase('spotlessCheck')})
+spotlessCheckTasks.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless checks for the ${task.name.replace('spotless', '').replace('Check', '').replace('Gradle', '').toLowerCase()} code."
+})
+def spotlessDiagnoseTasks = tasks.named({ name -> name.startsWith('spotless') && name.endsWith('Diagnose') && !name.equalsIgnoreCase('spotlessDiagnose')})
+spotlessDiagnoseTasks.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless diagnostics for the ${task.name.replace('spotless', '').replace('Diagnose', '').replace('Gradle', '').toLowerCase()} code."
+})
+def spotlessLanguageTasks = tasks.named({ name -> name.startsWith('spotless') && !name.endsWith('Diagnose') && !name.endsWith('Check') && !name.endsWith('Apply')})
+spotlessLanguageTasks.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless checks for the ${task.name.replace('spotless', '').replace('Gradle', '').toLowerCase()} code."
+})
+def spotlessCheckTopLevelTask = tasks.named({ name -> name.equalsIgnoreCase('spotlessCheck')})
+spotlessCheckTopLevelTask.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless checks for all code."
+})
+def spotlessApplyTopLevelTask = tasks.named({ name -> name.equalsIgnoreCase('spotlessApply')})
+spotlessApplyTopLevelTask.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless checks for all code and apply fixes in-place."
+})
+def spotlessDiagnoseTopLevelTask = tasks.named({ name -> name.equalsIgnoreCase('spotlessDiagnose')})
+spotlessDiagnoseTopLevelTask.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run Spotless diagnostics for all code."
+})
+def checkTopLevelTask = tasks.named({ name -> name.equalsIgnoreCase('check')})
+checkTopLevelTask.forEach({ task ->
+    task.group = 'lint'
+    task.description = "Run all code checks."
+    task.setDependsOn([checkstyleTasks, spotlessCheckTasks])
+})
