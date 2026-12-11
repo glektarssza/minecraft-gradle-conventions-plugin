@@ -99,5 +99,8 @@ def checkTopLevelTask = tasks.named({ name -> name.equalsIgnoreCase('check')})
 checkTopLevelTask.forEach({ task ->
     task.group = 'lint'
     task.description = "Run all code checks."
-    task.setDependsOn([checkstyleTasks, spotlessCheckTasks])
+    task.setDependsOn([
+        checkstyleTasks,
+        spotlessCheckTasks
+    ])
 })
