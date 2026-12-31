@@ -39,8 +39,8 @@ gradlePlugin {
     }
 }
 
-def ghprUsername = System.getenv('GITHUB_USERNAME')
-def ghprPassword = System.getenv('GITHUB_TOKEN')
+def ghprUsername = System.getenv('GHPR_USERNAME')
+def ghprPassword = System.getenv('GHPR_TOKEN')
 
 publishing {
     repositories {
