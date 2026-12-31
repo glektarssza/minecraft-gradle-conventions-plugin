@@ -143,8 +143,8 @@ jobs:
       - id: publish
         name: Publish
         env:
-          GITHUB_USERNAME: ${{github.repository_owner}}
-          GITHUB_PASSWORD: ${{secrets.github-token || secrets.GITHUB_TOKEN}}
+          GHPR_USERNAME: ${{github.repository_owner}}
+          GHPR_TOKEN: ${{secrets.github-token || secrets.GITHUB_TOKEN}}
         run: ./gradlew publish
       - id: upload-artifacts
         name: Upload artifacts
