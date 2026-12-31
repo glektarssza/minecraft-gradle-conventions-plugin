@@ -1,4 +1,5 @@
 dragonwell
+ghpr
 hotspot
 liberica
 openj
