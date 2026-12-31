@@ -1,4 +1,5 @@
 glek
 glektarssza
-tarssza
 pnpx
+sarif
+tarssza

@@ -96,14 +96,14 @@ jobs:
     steps:
       - id: checkout-repository
         name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           lfs: true
           submodules: recursive
           token: ${{secrets.github-token || secrets.GITHUB_TOKEN}}
       - id: download-artifacts
         name: Download artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           artifact-ids: ${{needs.build-and-publish.outputs.artifact-id}}
           path: artifacts
@@ -116,7 +116,7 @@ jobs:
           mv *.txt ${{steps.download-artifacts.outputs.download-path}}/
       - id: attach-to-release
         name: Attach artifacts to release
-        uses: actions/github-script@v9
+        uses: actions/github-script@v9.0.0
         if: inputs.attach-to-github-release
         with:
           script: |
