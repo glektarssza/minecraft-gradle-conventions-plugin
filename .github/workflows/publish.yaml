@@ -70,12 +70,14 @@ on:
           The token to use when making authenticated calls to the GitHub API.
         required: true
 jobs:
-  build:
-    name: Build
+  build-and-publish:
+    name: Build and Publish
     permissions:
       # -- To clone repository
       contents: read
-    uses: ./.github/workflows/build.yaml
+      # -- Needed to publish new package versions
+      packages: write
+    uses: ./.github/workflows/build-and-publish.yaml
     with:
       ref: ${{inputs.ref}}
       java-version: ${{inputs.java-version}}
@@ -90,7 +92,7 @@ jobs:
       # -- To clone repository and write release artifacts
       contents: write
     needs:
-      - build
+      - build-and-publish
     steps:
       - id: checkout-repository
         name: Checkout repository
@@ -103,7 +105,7 @@ jobs:
         name: Download artifacts
         uses: actions/download-artifact@v8
         with:
-          artifact-ids: ${{needs.build.outputs.artifact-id}}
+          artifact-ids: ${{needs.build-and-publish.outputs.artifact-id}}
           path: artifacts
       - id: generate-checksums
         name: Generate checksums
