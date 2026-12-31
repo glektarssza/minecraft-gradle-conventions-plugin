@@ -52,15 +52,6 @@ on:
         type: string
         required: false
         default: wrapper
-      artifact-retention-days:
-        description: |
-          The duration, in days, to retain artifacts for.
-
-          Defaults to '0' which defaults to the value configured for the
-          repository.
-        type: number
-        required: false
-        default: 0
 jobs:
   publish:
     name: Publish
