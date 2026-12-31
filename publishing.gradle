@@ -39,18 +39,23 @@ gradlePlugin {
     }
 }
 
-def githubPackagesUsername = System.getenv('GITHUB_USERNAME')
-def githubPackagesPassword = System.getenv('GITHUB_PASSWORD')
+def ghprUsername = System.getenv('GITHUB_USERNAME')
+def ghprPassword = System.getenv('GITHUB_TOKEN')
 
 publishing {
     repositories {
         maven {
-            name = 'GitHubPackages'
+            name = 'GitHubPackageRepository'
             url = 'https://maven.pkg.github.com/glektarssza/minecraft-gradle-conventions-plugin'
             credentials {
-                username = githubPackagesUsername
-                password = githubPackagesPassword
+                username = providers.gradleProperty("gpr.user").getOrNull() ?: ghprUsername
+                password = providers.gradleProperty("gpr.key").getOrNull() ?: ghprPassword
             }
+        }
+    }
+    publications {
+        ghpr(MavenPublication) {
+            from(components.java)
         }
     }
 }
