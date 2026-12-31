@@ -1,0 +1,8 @@
+dragonwell
+ghpr
+hotspot
+liberica
+openj
+sapmachine
+semeru
+temurin

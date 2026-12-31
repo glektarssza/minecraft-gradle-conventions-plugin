@@ -58,7 +58,7 @@ jobs:
     steps:
       - id: checkout-repository
         name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{inputs.ref}}
           lfs: true
@@ -66,14 +66,14 @@ jobs:
           token: ${{env.GITHUB_TOKEN}}
       - id: setup-nodejs
         name: Setup NodeJS
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v6.5.0
         with:
           token: ${{env.GITHUB_TOKEN}}
           node-version: ${{inputs.node-version}}
       - id: setup-pnpm-package-manager
         name: Setup NodeJS Package Manager
         if: inputs.package-manager == 'pnpm'
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@v6.1.1
         with:
           version: ${{inputs.package-manager-version}}
           run_install: false

@@ -70,12 +70,14 @@ on:
           The token to use when making authenticated calls to the GitHub API.
         required: true
 jobs:
-  build:
-    name: Build
+  build-and-publish:
+    name: Build and Publish
     permissions:
       # -- To clone repository
       contents: read
-    uses: ./.github/workflows/build.yaml
+      # -- Needed to publish new package versions
+      packages: write
+    uses: ./.github/workflows/build-and-publish.yaml
     with:
       ref: ${{inputs.ref}}
       java-version: ${{inputs.java-version}}
@@ -90,20 +92,20 @@ jobs:
       # -- To clone repository and write release artifacts
       contents: write
     needs:
-      - build
+      - build-and-publish
     steps:
       - id: checkout-repository
         name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           lfs: true
           submodules: recursive
           token: ${{secrets.github-token || secrets.GITHUB_TOKEN}}
       - id: download-artifacts
         name: Download artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
-          artifact-ids: ${{needs.build.outputs.artifact-id}}
+          artifact-ids: ${{needs.build-and-publish.outputs.artifact-id}}
           path: artifacts
       - id: generate-checksums
         name: Generate checksums
@@ -114,7 +116,7 @@ jobs:
           mv *.txt ${{steps.download-artifacts.outputs.download-path}}/
       - id: attach-to-release
         name: Attach artifacts to release
-        uses: actions/github-script@v9
+        uses: actions/github-script@v9.0.0
         if: inputs.attach-to-github-release
         with:
           script: |
