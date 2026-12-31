@@ -67,6 +67,6 @@ jobs:
       java-version: ${{inputs.java-version}}
       java-vendor: ${{inputs.java-vendor}}
       gradle-version: ${{inputs.gradle-version}}
-      artifact-retention-days: ${{inputs.artifact-retention-days}}
+      artifact-retention-days: ${{fromJson(inputs.artifact-retention-days)}}
     secrets:
       github-token: ${{secrets.GITHUB_TOKEN}}
