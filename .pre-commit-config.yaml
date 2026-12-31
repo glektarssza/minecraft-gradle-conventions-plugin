@@ -47,12 +47,11 @@ repos:
           - pre-push
       - id: spell-check
         name: Run spell checking via CSpell
-        language: system
+        language: unsupported
         types_or: [text]
-        pass_filenames: false
         entry: |
-          pnpx cspell lint \
-            --no-color \
-            --no-must-find-files \
-            --no-progress \
-            --no-cache .
+          pnpx cspell lint \\
+            --no-color \\
+            --no-must-find-files \\
+            --no-progress \\
+            --no-cache
